@@ -1,0 +1,9 @@
+<h2>Registration</h2>
+
+<form action="/Users/Registration" method="post">
+    @Html.AntiForgeryToken()
+    <input placeholder="username" name="username" required/>
+    <input placeholder="password" name="password" required/>
+    <button type="submit">reg</button>
+</form>
+<p>@ViewBag.RegistrationError</p>

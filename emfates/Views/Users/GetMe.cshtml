@@ -1,0 +1,10 @@
+<h2>You are autherized user</h2>
+
+<p>ID - @ViewBag.UserId</p>
+<p>Username - @ViewBag.UserUsername</p>
+<p>Created At - @ViewBag.UserCreatedAt</p>
+<br />
+<form action="/Users/Logout" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit">Logout</button>
+</form>
