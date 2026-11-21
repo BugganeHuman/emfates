@@ -1,0 +1,16 @@
+<h2>Add New Country</h2>
+
+<form action="/Countries/Post" method="post">
+    @Html.AntiForgeryToken()
+    <input placeholder="Country Name" name="name" required/>
+    <textarea placeholder="Pros" name="pros" rows="5"></textarea>
+    <textarea placeholder="Cons" name="cons" rows="5"></textarea>
+    <textarea placeholder="Just your note" name="note" rows="7"></textarea>
+    <select name="countryStatus" required>
+        <option value="0">Null</option>
+        <option value="1">No</option>
+        <option value="2">Maybe</option>
+        <option value="3">Yes</option>
+    </select>
+    <button type="submit">Add</button>
+</form>

@@ -1,0 +1,10 @@
+@using emfates.Models
+@model List<CountryLinkDto>
+
+<h2>All Countries by links </h2>
+
+@foreach (CountryLinkDto country in Model)
+{
+    <a href="@country.Link">@country.Name</a>
+    <br />
+}

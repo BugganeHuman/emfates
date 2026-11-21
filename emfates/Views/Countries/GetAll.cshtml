@@ -1,0 +1,19 @@
+@using emfates.Models
+@model List<Country>
+
+
+<h2>Get All Countries</h2>
+
+@foreach (Country country in Model)
+{
+    <p>@country.Id</p>
+    <p>@country.CreatedAt</p>
+    <p>@country.Name</p>
+    <p>PROS - @country.Pros</p>
+    <p>CONS - @country.Cons</p>
+    <p>NOTE - @country.Note</p>
+    <p>STATUS - @country.CountryStatus</p>
+    <br />
+    <br />
+    <br />
+}
