@@ -1,0 +1,21 @@
+@using emfates.Models
+@model Country
+
+<h2>Update Page</h2>
+
+<form method="post" action="/Countries/Update">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="countryId" value="@ViewBag.CountryId"/>
+    <input type="hidden" name="userId" value="@ViewBag.UserId" />
+    <input name="newName" value="@Model.Name" placeholder="New Name"/>
+    <textarea name="newPros" placeholder="New Pros" rows="5">@Model.Pros</textarea>
+    <textarea name="newCons" placeholder="New Cons" rows="5">@Model.Cons</textarea>
+    <textarea name="newNote" placeholder="New Note" rows="7">@Model.Note</textarea>
+    <select name="newCountryStatus">
+        <option value="0" selected>Null</option>
+        <option value="1">No</option>
+        <option value="2">Maybe</option>
+        <option value="3">Yes</option>
+    </select>
+    <button type="submit">update</button>
+</form>

@@ -9,5 +9,15 @@
 <p>NOTE - @Model.Note</p>
 <p>STATUS - @Model.CountryStatus</p>
 
-<button>delete</button>
-<button>update</button>
+<form method="post" action="/Countries/Delete" onsubmit="return confirm('Are you sure?')">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="countryId" value="@ViewBag.CountryId"/>
+    <button type="submit">delete</button>
+</form>
+
+<form method="get" action="/Countries/Update">
+    <input type="hidden" name="countryId" value="@Model.Id"/>
+    <button type="submit">update</button>
+</form>
+
+
