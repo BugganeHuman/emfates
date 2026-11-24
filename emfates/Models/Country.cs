@@ -8,7 +8,7 @@ public enum CountryStatus
     Yes = 3
 }
 
-public record CountryLinkDto(string Name, string Link);
+public record CountryLinkDto(int Id, string Name, string Link);
 
 public class Country
 {

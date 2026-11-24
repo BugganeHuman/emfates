@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+using System.Text;
+using System.Text.Encodings.Web;
 
 namespace emfates.Controllers;
 
@@ -81,7 +84,7 @@ public class CountriesController : Controller
         List<CountryLinkDto> countriesLinks = new(8);
         foreach (Country country in countries)
         {
-            countriesLinks.Add(new CountryLinkDto(country.Name, $"/Countries/GetOne/{country.Id}"));
+            countriesLinks.Add(new CountryLinkDto(country.Id, country.Name, $"/Countries/GetOne/{country.Id}"));
         }
         return View(countriesLinks);
     }
@@ -155,12 +158,40 @@ public class CountriesController : Controller
         return RedirectToAction(nameof(GetOne), new { id = countryId });
     }
 
-    [ValidateAntiForgeryToken]
+
     [HttpGet]
-    public async Task<object> GetCountriesBackup()
+    public async Task<ActionResult> GetCountriesBackup()
     {
-        string? userId = _userManager.GetUserId(User);
-        var data = new Dictionary<int, string>();
-        return "pass";
+        User? user = await _userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return NotFound();
+        }
+        var data = new Dictionary<string, Dictionary<string, string>>();
+        var personalData = new Dictionary<string, string>() 
+        {
+            ["Id"] = user.Id,
+            ["CreatedAt"] = user.CreatedAt,
+            ["Username"] = user.UserName!
+        };
+        data.Add("PersonalData", personalData);
+        List<Country> countries = await _db.Countries.Where(c => c.UserId == user.Id).ToListAsync();
+        foreach (Country country in countries)
+        {
+            var countryData = new Dictionary<string, string>();
+            countryData.Add("CreatedAt", country.CreatedAt);
+            countryData.Add("Name", country.Name);
+            countryData.Add("Pros", country.Pros);
+            countryData.Add("Cons", country.Cons);
+            countryData.Add("Note", country.Note);
+            countryData.Add("CountryStatus", country.CountryStatus.ToString());
+            data.Add(country.Id.ToString(), countryData);
+        }
+        string json = JsonSerializer.Serialize(data, new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        });
+        return File(Encoding.UTF8.GetBytes(json), "application/json", "countries.json");
     }
 }
