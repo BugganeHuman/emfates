@@ -1,12 +1,16 @@
-<h2>Login</h2>
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css">
+}
+
+<h2>Login</h2>
 <form action="/Users/Login" method="post">
     @Html.AntiForgeryToken()
     <input placeholder="username" name="username" required/>
-    <input placeholder="password" name="password" required/>
+    <input placeholder="password" name="password" type="password" required />
     <button type="submit">login</button>
 </form>
-<form method="get" action="/Users/Registration">
-    <button type="submit">Registration</button>
-</form>
+    <form method="get" action="/Users/Registration">
+        <button type="submit">Registration</button>
+    </form>
 <p>@ViewBag.LoginError</p>

@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <title>Emfates</title>
     <link rel="stylesheet" href="~/css/style.css" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     @RenderBody()

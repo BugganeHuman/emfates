@@ -8,12 +8,12 @@
     @Html.AntiForgeryToken()
     <button type="submit">Logout</button>
 </form>
-<form method="get" action="/">
+<form method="get" action="/" id="users-get-me-to-home">
     <button type="submit">Home</button>
 </form>
-<form method="get" action="/Countries">
+<form method="get" action="/Countries" id="users-get-me-to-countries">
     <button type="submit">Countries</button>
 </form>
-<form method="get" action="/Countries/Post">
+<form method="get" action="/Countries/Post" id="users-get-me-to-add-country">
     <button type="submit">Add Country</button>
 </form>

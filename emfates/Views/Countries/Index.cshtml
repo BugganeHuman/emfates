@@ -3,33 +3,35 @@
 
 <h2>All Countries by links </h2>
 
-<form method="get" action="/Countries/GetCountriesBackup">
-    
-    <button type="submit">backup</button>
-</form>
 
 @foreach (CountryLinkDto country in Model)
 {
     <a href="@country.Link">@country.Name</a>
-    <br />
-    <form method="post" action="/Countries/Delete" onsubmit="return confirm('Are you sure?')">
+    <form method="post" action="/Countries/Delete" style="display: inline;"
+            onsubmit="return confirm('Are you sure?')">
         @Html.AntiForgeryToken()
         <input type="hidden" name="countryId" value="@country.Id" />
         <button type="submit">delete</button>
     </form>
 
-    <form method="get" action="/Countries/Update">
+    <form method="get" action="/Countries/Update" style="display: inline;">
         <input type="hidden" name="countryId" value="@country.Id" />
         <button type="submit">update</button>
     </form>
+    <br />
+    <br />
 }
 
-<form method="get" action="/">
+<form method="get" action="/Countries/GetCountriesBackup" id="countries-index-get-backup">
+    <button type="submit">Backup</button>
+</form>
+
+<form method="get" action="/" id="countries-index-to-home">
     <button type="submit">Home</button>
 </form>
-<form method="get" action="/Countries/GetAll">
+<form method="get" action="/Countries/GetAll" id="countries-index-to-get-all">
     <button type="submit">View Mode</button>
 </form>
-<form method="get" action="/Countries/Post">
+<form method="get" action="/Countries/Post" id="countries-index-to-add-country">
     <button type="submit">Add Country</button>
 </form>
