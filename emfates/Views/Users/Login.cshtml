@@ -4,13 +4,13 @@
 }
 
 <h2>Login</h2>
-<form action="/Users/Login" method="post">
+<form action="/Users/Login" method="post" class="form-auth">
     @Html.AntiForgeryToken()
-    <input placeholder="username" name="username" required/>
-    <input placeholder="password" name="password" type="password" required />
-    <button type="submit">login</button>
+    <input class="input-auth" placeholder="username" name="username" required/>
+    <input class="input-auth" placeholder="password" name="password" type="password" required />
+    <button type="submit" class="button-auth-submit">login</button>
 </form>
-    <form method="get" action="/Users/Registration">
-        <button type="submit">Registration</button>
+    <form method="get" action="/Users/Registration" class="form-redirect-to-auth">
+        <button type="submit" class="button-redirect-to-auth">Registration</button>
     </form>
-<p>@ViewBag.LoginError</p>
+<!-- <p>@ViewBag.LoginError</p> -->

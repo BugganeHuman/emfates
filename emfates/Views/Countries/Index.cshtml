@@ -11,27 +11,27 @@
             onsubmit="return confirm('Are you sure?')">
         @Html.AntiForgeryToken()
         <input type="hidden" name="countryId" value="@country.Id" />
-        <button type="submit">delete</button>
+        <button  class="button-update-or-delete" type="submit">🗑️</button>
     </form>
 
     <form method="get" action="/Countries/Update" style="display: inline;">
         <input type="hidden" name="countryId" value="@country.Id" />
-        <button type="submit">update</button>
+        <button class="button-update-or-delete" type="submit">✏️</button>
     </form>
     <br />
     <br />
 }
 
 <form method="get" action="/Countries/GetCountriesBackup" id="countries-index-get-backup">
-    <button type="submit">Backup</button>
+    <button type="submit" class="button-backup">Backup</button>
 </form>
 
 <form method="get" action="/" id="countries-index-to-home">
-    <button type="submit">Home</button>
+    <button type="submit" class="button-navigate">Home</button>
 </form>
 <form method="get" action="/Countries/GetAll" id="countries-index-to-get-all">
-    <button type="submit">View Mode</button>
+    <button type="submit" class="button-navigate">View Mode</button>
 </form>
 <form method="get" action="/Countries/Post" id="countries-index-to-add-country">
-    <button type="submit">Add Country</button>
+    <button type="submit" class="button-navigate">Add Country</button>
 </form>

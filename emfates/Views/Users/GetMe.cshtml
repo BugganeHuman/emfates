@@ -4,16 +4,16 @@
 <p>Username - @ViewBag.UserUsername</p>
 <p>Created At - @ViewBag.UserCreatedAt</p>
 <br />
-<form action="/Users/Logout" method="post">
+<form action="/Users/Logout" method="post" id="users-get-me-logout-form">
     @Html.AntiForgeryToken()
-    <button type="submit">Logout</button>
+    <button type="submit" id="users-get-me-logout-button">Logout</button>
 </form>
 <form method="get" action="/" id="users-get-me-to-home">
-    <button type="submit">Home</button>
+    <button type="submit" class="button-navigate">Home</button>
 </form>
 <form method="get" action="/Countries" id="users-get-me-to-countries">
-    <button type="submit">Countries</button>
+    <button type="submit" class="button-navigate">Countries</button>
 </form>
 <form method="get" action="/Countries/Post" id="users-get-me-to-add-country">
-    <button type="submit">Add Country</button>
+    <button type="submit" class="button-navigate">Add Country</button>
 </form>

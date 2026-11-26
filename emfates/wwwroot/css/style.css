@@ -1,41 +1,109 @@
+body{
+    background-color: black;
+    color: antiquewhite;
+    font-size: 25px;
+    font-family: Verdana
+}
+
+a{
+    color: green;
+}
+
+.countries-get-all-item {
+    width: 75%;
+    line-height: 1.6;
+}
+
+.button-navigate {
+    transition: transform 0.1s;
+    font-size: 17px;
+    font-family: monospace;
+    padding: 7px;
+    border: none;
+    color: bisque;
+    border-radius: 7%;
+    background-color: darkgreen;
+    font-family: Calibri
+}
+    .button-navigate:active {
+        transform: scale(0.95);
+        filter: brightness(0.9);
+    }
+
+
+
 #home-index-to-countries{
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 75%;
 }
 
 #home-index-to-add-country {
     position: fixed;
-    top: 94%;
-    left: 82%;
+    top: 92%;
+    left: 82.5%;
 }
 #home-index-to-get-me {
     position: fixed;
-    top: 94%;
-    left: 90.3%;
+    top: 92%;
+    left: 91.55%;
 }
 
+#users-get-me-logout-form {
+    position: fixed;
+    top: 13%;
+    left: 93%;
+}
 
+#users-get-me-logout-button {
+    transition: transform 0.1s;
+    font-size: 17px;
+    padding: 7px;
+    border: none;
+    color: bisque;
+    border-radius: 7%;
+    background-color: darkred;
+    font-family: Calibri
+}
+    #users-get-me-logout-button:active {
+        transform: scale(0.95);
+        filter: brightness(0.9);
+    }
 
 #users-get-me-to-home {
     position: fixed;
-    top: 94%;
-    left: 77%;
+    top: 92%;
+    left: 76%;
 }
 
 #users-get-me-to-countries {
     position: fixed;
-    top: 94%;
-    left: 82.5%;
+    top: 92%;
+    left: 81.75%;
 }
 
 #users-get-me-to-add-country {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 89.5%;
 }
 
 
+.button-backup {
+    transition: transform 0.1s;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 7px;
+    border: none;
+    color: navajowhite;
+    border-radius: 7%;
+    background-color: orangered;
+    font-family: Calibri
+}
+    .button-backup:active {
+        transform: scale(0.95);
+        filter: brightness(0.9);
+    }
 
 
 #countries-index-get-backup {
@@ -46,19 +114,19 @@
 
 #countries-index-to-home {
     position: fixed;
-    top: 94%;
-    left: 77%;
+    top: 92%;
+    left: 76%;
 }
 
 #countries-index-to-get-all {
     position: fixed;
-    top: 94%;
-    left: 82.3%;
+    top: 92%;
+    left: 81.5%;
 }
 
 #countries-index-to-add-country {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 90%;
 }
 
@@ -73,19 +141,19 @@
 
 #countries-get-all-to-home {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 84%;
 }
 
 #countries-get-all-to-countries {
     position: fixed;
-    top: 88%;
-    left: 84.3%;
+    top: 85%;
+    left: 84.1%;
 }
 
 #countries-get-all-to-add-country {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 89.5%;
 }
 
@@ -93,13 +161,13 @@
 
 #countries-post-to-home {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 84%;
 }
 
 #countries-post-to-countries {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 89.5%;
 }
 
@@ -107,19 +175,19 @@
 
 #countries-update-to-home {
     position: fixed;
-    top: 94%;
-    left: 78%;
+    top: 92%;
+    left: 76.7%;
 }
 
 #countries-update-to-countries {
     position: fixed;
-    top: 94%;
-    left: 83.15%;
+    top: 92%;
+    left: 82.35%;
 }
 
 #countries-update-to-add-country {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 90%;
 }
 
@@ -128,18 +196,111 @@
 
 #countries-get-one-to-home {
     position: fixed;
-    top: 94%;
-    left: 78%;
+    top: 92%;
+    left: 77.3%;
 }
 
 #countries-get-one-to-countries {
     position: fixed;
-    top: 94%;
-    left: 83.15%;
+    top: 92%;
+    left: 82.7%;
 }
 
 #countries-get-one-to-add-country {
     position: fixed;
-    top: 94%;
+    top: 92%;
     left: 90%;
+}
+
+
+.input-country{
+    display: block;
+    font-family : Verdana;
+    font-size : 20px;
+    width: 800px;
+    margin-top: 10px;
+    background-color: black;
+    color: antiquewhite
+}
+
+.button-post-country-submit {
+    transition: transform 0.1s;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 7px;
+    
+    color: navajowhite;
+    
+    background-color: black;
+    font-family: Calibri;
+    width: 600px;
+    margin-left: 100px;
+    margin-top: 20px;
+}
+    .button-post-country-submit:active {
+        transform: scale(0.95);
+        filter: brightness(0.9);
+    }
+
+.button-update-or-delete {
+    font-family: monospace;
+    font-size: 15px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    outline: inherit;
+}
+    .button-update-or-delete:active {
+        transform: scale(0.90);
+        filter: brightness(0.9);
+    }
+
+
+.form-auth {
+
+}
+
+.input-auth {
+    font-size: 20px;
+    background-color: black;
+    color: green;
+    border-radius: 5px;
+    border: 1px solid #171717;
+    box-shadow: 0 0 5px rgb(69, 163, 48);
+    margin-left: 0%;
+}
+
+.button-auth-submit {
+    font-size: 20px;
+    color: antiquewhite;
+    border: none;
+    border-radius: 3%;
+    transition: transform 0.1s;
+    margin-left: 1%;
+    padding: 7px;
+    background-color: #000000;
+    box-shadow: 0 0 5px rgb(69, 163, 48);
+}
+    .button-auth-submit:active {
+        transform: scale(0.95);
+        filter: brightness(0.90);
+    }
+
+.form-redirect-to-auth{
+    position: fixed;
+    top: 25%;
+    left: 1%
+}
+
+.button-redirect-to-auth {
+    font-size: 15px;
+    color: antiquewhite;
+    border: none;
+    border-radius: 3%;
+    transition: transform 0.1s;
+    margin-left: 1%;
+    padding: 7px;
+    background-color: #000000;
+    box-shadow: 0 0 5px rgb(69, 163, 48);
 }

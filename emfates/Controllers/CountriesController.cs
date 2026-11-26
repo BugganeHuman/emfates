@@ -39,6 +39,10 @@ public class CountriesController : Controller
                                                                             CountryStatus.Null)
     {
         string? userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return NotFound();
+        }
         var newCountry = new Country
         {
             Name = name,
@@ -58,8 +62,13 @@ public class CountriesController : Controller
     public async Task<ActionResult<List<Country>>> GetAll()
     {
         string? userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return NotFound();
+        }
         ViewBag.UserId = userId;
         List<Country> countries = await _db.Countries.Where(c => c.UserId == userId).ToListAsync();
+        countries.Reverse();
         return View(countries);
     }
 
@@ -67,6 +76,10 @@ public class CountriesController : Controller
     public async Task<ActionResult<Country>> GetOne(int id)
     {
         string? userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return NotFound();
+        }
         var country = await _db.Countries.FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
         if (country is null)
         {
@@ -80,11 +93,16 @@ public class CountriesController : Controller
     public async Task<ActionResult<List<CountryLinkDto>>> Index()
     {
         string? userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return NotFound();
+        }
         List<Country> countries = await _db.Countries.Where(c => c.UserId == userId).ToListAsync();
         List<CountryLinkDto> countriesLinks = new(8);
         foreach (Country country in countries)
         {
-            countriesLinks.Add(new CountryLinkDto(country.Id, country.Name, $"/Countries/GetOne/{country.Id}"));
+            countriesLinks.Add(new CountryLinkDto(country.Id, country.Name,
+                                        $"/Countries/GetOne/{country.Id}"));
         }
         return View(countriesLinks);
     }
@@ -94,6 +112,10 @@ public class CountriesController : Controller
     public async Task<ActionResult> Delete (int countryId)
     {
         string? userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return NotFound();
+        }
         Country? country = await _db.Countries.FirstOrDefaultAsync(c =>
                                 c.UserId == userId && c.Id == countryId);
         if (country is null)
@@ -109,6 +131,10 @@ public class CountriesController : Controller
     public async Task<ActionResult> Update(int countryId)
     {
         string? userId = _userManager.GetUserId(User);
+        if (userId is null)
+        {
+            return NotFound();
+        }
         var country = await _db.Countries.FirstOrDefaultAsync(c => c.Id == countryId &&
                                                                 c.UserId == userId);
         if (country is null)

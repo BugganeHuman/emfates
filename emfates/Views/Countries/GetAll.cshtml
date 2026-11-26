@@ -6,6 +6,7 @@
 
 @foreach (Country country in Model)
 {
+    <div class="countries-get-all-item">
     <p>@country.Id</p>
     <p>@country.CreatedAt</p>
     <p>@country.Name</p>
@@ -13,23 +14,23 @@
     <p>CONS - @country.Cons</p>
     <p>NOTE - @country.Note</p>
     <p>STATUS - @country.CountryStatus</p>
-    <br />
+    </div>
     <br />
     <br />
 }
 
 <form method="get" action="/Countries/GetCountriesBackup" id="countries-get-all-get-backup">
-    <button type="submit">Backup</button>
+    <button type="submit" class="button-backup">Backup</button>
 </form>
 
 <form method="get" action="/" id="countries-get-all-to-home">
-    <button type="submit">Home</button>
+    <button type="submit" class="button-navigate">Home</button>
 </form>
 
 <form method="get" action="/Countries" id="countries-get-all-to-countries">
-    <button type="submit">Countries basic mode</button>
+    <button type="submit" class="button-navigate">Countries basic mode</button>
 </form>
 
 <form method="get" action="/Countries/Post" id="countries-get-all-to-add-country">
-    <button type="submit">Add Country</button>
+    <button type="submit" class="button-navigate">Add Country</button>
 </form>
