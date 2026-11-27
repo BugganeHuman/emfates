@@ -10,7 +10,11 @@
     <input class="input-auth" placeholder="password" name="password" type="password" required/>
     <button type="submit" class="button-auth-submit">reg</button>
 </form>
-<form method="get" action="/Users/Login" class="form-redirect-to-auth">
+<form method="get" action="/Users/Login" class="form-redirect-to-auth"
+      style="left: 23%">
     <button type="submit" class="button-redirect-to-auth">Login</button>
 </form>
+<div asp-validation-summary="All"></div>
 <p>@ViewBag.RegistrationError</p>
+
+

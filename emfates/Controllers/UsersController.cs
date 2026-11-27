@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using emfates.Models;
+﻿using emfates.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace emfates.Controllers;
@@ -44,9 +45,10 @@ public class UsersController : Controller
             foreach(IdentityError error in result.Errors)
             {
                 Console.WriteLine(error.Description);
-                ViewBag.RegistrationError = error.Description;
+                //ViewBag.RegistrationError = error.Description;
+                ModelState.AddModelError(string.Empty, error.Description);
             }
-            return RedirectToAction(nameof(Registration));
+            return View();
         }
     }
 
@@ -69,7 +71,7 @@ public class UsersController : Controller
         {
             Console.WriteLine(result);
             ViewBag.LoginError = result;
-            return RedirectToAction(nameof(Login));
+            return View();
         }
     }
 

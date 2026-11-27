@@ -1,7 +1,7 @@
 body{
     background-color: black;
     color: antiquewhite;
-    font-size: 25px;
+    font-size: 31px;
     font-family: Verdana
 }
 
@@ -16,9 +16,9 @@ a{
 
 .button-navigate {
     transition: transform 0.1s;
-    font-size: 17px;
+    font-size: 21px;
     font-family: monospace;
-    padding: 7px;
+    padding: 8px;
     border: none;
     color: bisque;
     border-radius: 7%;
@@ -57,8 +57,8 @@ a{
 
 #users-get-me-logout-button {
     transition: transform 0.1s;
-    font-size: 17px;
-    padding: 7px;
+    font-size: 21px;
+    padding: 8px;
     border: none;
     color: bisque;
     border-radius: 7%;
@@ -91,9 +91,9 @@ a{
 
 .button-backup {
     transition: transform 0.1s;
-    font-size: 17px;
+    font-size: 21px;
     font-weight: 600;
-    padding: 7px;
+    padding: 8px;
     border: none;
     color: navajowhite;
     border-radius: 7%;
@@ -216,26 +216,26 @@ a{
 .input-country{
     display: block;
     font-family : Verdana;
-    font-size : 20px;
-    width: 800px;
-    margin-top: 10px;
+    font-size : 25px;
+    width: 70%;
+    margin-top: 13px;
     background-color: black;
     color: antiquewhite
 }
 
 .button-post-country-submit {
     transition: transform 0.1s;
-    font-size: 17px;
+    font-size: 21px;
     font-weight: 600;
-    padding: 7px;
+    padding: 8px;
     
     color: navajowhite;
     
     background-color: black;
     font-family: Calibri;
-    width: 600px;
-    margin-left: 100px;
-    margin-top: 20px;
+    width: 40%;
+    margin-left: 15%;
+    margin-top: 25px;
 }
     .button-post-country-submit:active {
         transform: scale(0.95);
@@ -244,7 +244,7 @@ a{
 
 .button-update-or-delete {
     font-family: monospace;
-    font-size: 15px;
+    font-size: 19px;
     background: none;
     border: none;
     padding: 0;
@@ -262,9 +262,9 @@ a{
 }
 
 .input-auth {
-    font-size: 20px;
+    font-size: 25px;
     background-color: black;
-    color: green;
+    color: antiquewhite;
     border-radius: 5px;
     border: 1px solid #171717;
     box-shadow: 0 0 5px rgb(69, 163, 48);
@@ -272,13 +272,13 @@ a{
 }
 
 .button-auth-submit {
-    font-size: 20px;
+    font-size: 25px;
     color: antiquewhite;
     border: none;
     border-radius: 3%;
     transition: transform 0.1s;
     margin-left: 1%;
-    padding: 7px;
+    padding: 8px;
     background-color: #000000;
     box-shadow: 0 0 5px rgb(69, 163, 48);
 }
@@ -289,18 +289,18 @@ a{
 
 .form-redirect-to-auth{
     position: fixed;
-    top: 25%;
-    left: 1%
+    top: 6%;
+    left: 42.5%
 }
 
 .button-redirect-to-auth {
-    font-size: 15px;
+    font-size: 18px;
     color: antiquewhite;
     border: none;
     border-radius: 3%;
     transition: transform 0.1s;
     margin-left: 1%;
-    padding: 7px;
+    padding: 8px;
     background-color: #000000;
     box-shadow: 0 0 5px rgb(69, 163, 48);
 }

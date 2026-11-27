@@ -1,11 +1,11 @@
-<h2 style="font-size: 20px">Add New Country</h2>
+<h2 style="font-size: 23px">Add New Country</h2>
 
 <form action="/Countries/Post" method="post" style="display:block">
     @Html.AntiForgeryToken()
     <input class="input-country" placeholder="Country Name" name="name" required/>
     <textarea class="input-country" placeholder="Pros" name="pros" rows="5"></textarea>
     <textarea class="input-country" placeholder="Cons" name="cons" rows="5"></textarea>
-    <textarea class="input-country" placeholder="Just your note" name="note" rows="5"></textarea>
+    <textarea class="input-country" placeholder="Just your note" name="note" rows="7"></textarea>
     <select name="countryStatus" class="input-country" style="display: block" required>
         <option value="0">Null</option>
         <option value="1">No</option>

@@ -1,7 +1,7 @@
 @using emfates.Models
 @model Country
 
-<h2 style="font-size: 20px">Update Page</h2>
+<h2 style="font-size: 23px">Update Page</h2>
 
 <form method="post" action="/Countries/Update">
     @Html.AntiForgeryToken()
@@ -10,7 +10,7 @@
     <input class="input-country" name="newName" value="@Model.Name" placeholder="New Name" />
     <textarea class="input-country" name="newPros" placeholder="New Pros" rows="5">@Model.Pros</textarea>
     <textarea class="input-country" name="newCons" placeholder="New Cons" rows="5">@Model.Cons</textarea>
-    <textarea class="input-country" name="newNote" placeholder="New Note" rows="5">@Model.Note</textarea>
+    <textarea class="input-country" name="newNote" placeholder="New Note" rows="7">@Model.Note</textarea>
     <select class="input-country" name="newCountryStatus">
         <option value="0" selected>Null</option>
         <option value="1">No</option>
