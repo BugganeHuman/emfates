@@ -5,6 +5,8 @@ using Microsoft.AspNetCore;
 using emfates;
 using Microsoft.AspNetCore.HttpOverrides;
 
+DotNetEnv.Env.Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 string connectingString = builder.Environment.IsProduction()
@@ -56,5 +58,42 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// ===================================================
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
 
+    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = services.GetRequiredService<UserManager<User>>();
+
+    if (!await roleManager.RoleExistsAsync("Admin"))
+    {
+        await roleManager.CreateAsync(new IdentityRole("Admin"));
+    }
+    
+    string? password = DotNetEnv.Env.GetString("AdminPassword");
+
+    if (string.IsNullOrWhiteSpace(password))
+        throw new Exception("Admin password is missing!");
+
+    var admin = await userManager.FindByNameAsync("admin");
+
+    if (admin is null)
+    {
+        admin = new User
+        {
+            UserName = "admin"
+        };
+
+        var result = await userManager.CreateAsync(admin, password);
+    }
+
+    if (!await userManager.IsInRoleAsync(admin, "Admin"))
+    {
+        await userManager.AddToRoleAsync(admin, "Admin");
+    }
+
+}
+
+// ===================================================
 app.Run();

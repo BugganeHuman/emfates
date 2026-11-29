@@ -1,0 +1,20 @@
+@using emfates.Models
+@model List<Country>
+
+<h3>Admin Panel Countries</h3>
+
+@foreach (Country country in Model)
+{
+    <div class="countries-get-all-item">
+        <p>@country.Id</p>
+        <p>@country.CreatedAt</p>
+        <p>@country.Name</p>
+        <p>PROS - @country.Pros</p>
+        <p>CONS - @country.Cons</p>
+        <p>NOTE - @country.Note</p>
+        <p>STATUS - @country.CountryStatus</p>
+        <p>User Id - @country.UserId </p>
+    </div>
+    <br />
+    <br />
+}

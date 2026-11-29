@@ -55,7 +55,7 @@ public class CountriesController : Controller
         };
         _db.Countries.Add(newCountry);
         await _db.SaveChangesAsync();
-        return RedirectToAction(nameof(GetAll));
+        return RedirectToAction(nameof(Index));
     }
 
     [HttpGet]

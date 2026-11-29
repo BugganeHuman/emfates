@@ -1,0 +1,13 @@
+@using emfates.Models
+@model List<User>
+
+<h3>Admin Panel Users</h3>
+
+@foreach(User user in Model)
+{
+    <p>Id - @user.Id</p>
+    <p>Username - @user.UserName</p>
+    <p>CreatedAt - @user.CreatedAt</p>
+    <br />
+    <br />
+}
