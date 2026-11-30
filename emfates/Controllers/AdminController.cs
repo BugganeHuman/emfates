@@ -30,14 +30,18 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<ActionResult> Users()
     {
-        List<User> users = await _db.Users.ToListAsync();
+        List<User> users = await _db.Users
+                            .AsNoTracking()
+                            .ToListAsync();
         return View(users);
     }
 
     [HttpGet]
     public async Task<ActionResult> Countries()
     {
-        List<Country> countries = await _db.Countries.ToListAsync();
+        List<Country> countries = await _db.Countries
+                                        .AsNoTracking()
+                                        .ToListAsync();
         return View(countries);
     }
 }

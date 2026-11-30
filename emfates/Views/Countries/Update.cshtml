@@ -6,7 +6,6 @@
 <form method="post" action="/Countries/Update">
     @Html.AntiForgeryToken()
     <input class="input-country" type="hidden" name="countryId" value="@Model.Id" />
-    <input class="input-country" type="hidden" name="userId" value="@Model.UserId" />
     <input class="input-country" name="newName" value="@Model.Name" placeholder="New Name" />
     <textarea class="input-country" name="newPros" placeholder="New Pros" rows="5">@Model.Pros</textarea>
     <textarea class="input-country" name="newCons" placeholder="New Cons" rows="5">@Model.Cons</textarea>

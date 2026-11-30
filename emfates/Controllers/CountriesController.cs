@@ -36,7 +36,7 @@ public class CountriesController : Controller
     [HttpPost]
     public async Task<ActionResult> Post(string name, string? pros = "", string? cons = "",
                                             string? note = "", CountryStatus countryStatus =
-                                                                            CountryStatus.Null)
+                                            CountryStatus.Null)
     {
         string? userId = _userManager.GetUserId(User);
         if (userId is null)
@@ -67,8 +67,13 @@ public class CountriesController : Controller
             return NotFound();
         }
         ViewBag.UserId = userId;
-        List<Country> countries = await _db.Countries.Where(c => c.UserId == userId).ToListAsync();
-        countries.Reverse();
+        List<Country> countries = await _db.Countries
+                        .Where(c => c.UserId == userId)
+                        .AsNoTracking()
+                        .OrderByDescending(c => c.Id)
+                        .ToListAsync();
+            
+            
         return View(countries);
     }
 
@@ -97,13 +102,17 @@ public class CountriesController : Controller
         {
             return NotFound();
         }
-        List<Country> countries = await _db.Countries.Where(c => c.UserId == userId).ToListAsync();
+        List<Country> countries = await _db.Countries.Where(c => c.UserId == userId)
+                                                                    .AsNoTracking()
+                                                                    .ToListAsync();
+
         List<CountryLinkDto> countriesLinks = new(8);
         foreach (Country country in countries)
         {
             countriesLinks.Add(new CountryLinkDto(country.Id, country.Name,
                                         $"/Countries/GetOne/{country.Id}"));
         }
+        countriesLinks.Reverse();
         return View(countriesLinks);
     }
 
@@ -148,11 +157,12 @@ public class CountriesController : Controller
 
     [ValidateAntiForgeryToken]
     [HttpPost]
-    public async Task<ActionResult> Update (int countryId, string userId,
+    public async Task<ActionResult> Update (int countryId,
                                 string? newName = null, string? newPros = null,
                                 string? newCons = null, string? newNote = null,
                                 CountryStatus? newCountryStatus = CountryStatus.Null)
     {
+        string? userId = _userManager.GetUserId(User);
         Country? country = await _db.Countries.FirstOrDefaultAsync(c => c.UserId == userId &&
                                                                     c.Id == countryId);
         if (country is null)
@@ -201,7 +211,9 @@ public class CountriesController : Controller
             ["Username"] = user.UserName!
         };
         data.Add("PersonalData", personalData);
-        List<Country> countries = await _db.Countries.Where(c => c.UserId == user.Id).ToListAsync();
+        List<Country> countries = await _db.Countries.Where(c => c.UserId == user.Id)
+                                                     .AsNoTracking()
+                                                     .ToListAsync();
         foreach (Country country in countries)
         {
             var countryData = new Dictionary<string, string>();

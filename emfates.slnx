@@ -2,7 +2,8 @@
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
     <File Path="LICENSE" />
-    <File Path="README.txt" />
+    <File Path="README.MD" />
+    <File Path="README_MY.txt" />
   </Folder>
   <Project Path="emfates/emfates.csproj" />
 </Solution>
